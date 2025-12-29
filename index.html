@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Zambian Garage Services Request Form</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600&display=swap"
+            rel="stylesheet">
+        <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --success: #06D6A0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #2D2D44 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .page-section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            letter-spacing: 2px;
+        }
+
+        .page-focus {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+
+        .service-category {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .service-category:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.2);
+        }
+
+        .category-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            transform: translateX(3px);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-item input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            user-select: none;
+        }
+
+        .submit-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(0, 78, 137, 0.1) 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .whatsapp-icon {
+            font-size: 1.5rem;
+        }
+
+        .selected-count {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Most Zambian Garage Services</h1>
+                <p class="subtitle">Select the services We should add on the
+                    heal a
+                    car website</p>
+            </div>
+
+            <div id="servicesForm" class="form-content">
+                <!-- PAGE 1: General Maintenance & Mechanical Repairs -->
+                <div class="page-section">
+                    <h2 class="page-title">Page 1: General Maintenance &
+                        Mechanical Repairs</h2>
+                    <p class="page-focus">Focus: The essential services every
+                        garage in Zambia must offer to be competitive.</p>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Routine General
+                            Servicing</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service1" name="services"
+                                value="Oil & filter changes (Mineral and Synthetic options)">
+                            <label for="service1">Oil & filter changes (Mineral
+                                and Synthetic options)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service2" name="services"
+                                value="Air, Fuel, and Cabin filter replacements">
+                            <label for="service2">Air, Fuel, and Cabin filter
+                                replacements</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service3" name="services"
+                                value="Spark plug and belt inspections">
+                            <label for="service3">Spark plug and belt
+                                inspections</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Braking System
+                            Specialist</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service4" name="services"
+                                value="Brake pad and shoe replacement">
+                            <label for="service4">Brake pad and shoe
+                                replacement</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service5" name="services"
+                                value="Brake disc skimming / resurfacing">
+                            <label for="service5">Brake disc skimming /
+                                resurfacing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service6" name="services"
+                                value="Brake fluid bleeding and ABS sensor checks">
+                            <label for="service6">Brake fluid bleeding and ABS
+                                sensor checks</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Suspension &
+                            Undercarriage</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service7" name="services"
+                                value="Shock absorber testing and replacement">
+                            <label for="service7">Shock absorber testing and
+                                replacement</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service8" name="services"
+                                value="Control arm, bush, and ball joint replacement">
+                            <label for="service8">Control arm, bush, and ball
+                                joint replacement</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service9" name="services"
+                                value="Power steering rack repairs and fluid top-ups">
+                            <label for="service9">Power steering rack repairs
+                                and fluid top-ups</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service9b"
+                                name="services"
+                                value="Central locking system repair and door lock actuator replacement">
+                            <label for="service9b">Central locking system repair
+                                and door lock actuator replacement</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Major Engine & Drivetrain
+                            Repairs</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service10"
+                                name="services"
+                                value="Full engine overhauls and head gasket repairs">
+                            <label for="service10">Full engine overhauls and
+                                head gasket repairs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service11"
+                                name="services"
+                                value="Timing belt / chain replacements">
+                            <label for="service11">Timing belt / chain
+                                replacements</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service12"
+                                name="services"
+                                value="Clutch kit replacements and gearbox servicing (Manual / Auto)">
+                            <label for="service12">Clutch kit replacements and
+                                gearbox servicing (Manual / Auto)</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Cooling System
+                            Management</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service13"
+                                name="services"
+                                value="Radiator pressure testing and flushing">
+                            <label for="service13">Radiator pressure testing and
+                                flushing</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service14"
+                                name="services"
+                                value="Water pump and thermostat replacements">
+                            <label for="service14">Water pump and thermostat
+                                replacements</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service15"
+                                name="services"
+                                value="Coolant leak detection and repair">
+                            <label for="service15">Coolant leak detection and
+                                repair</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE 2: Advanced Diagnostics & Specialized Services -->
+                <div class="page-section">
+                    <h2 class="page-title">Page 2: Advanced Diagnostics &
+                        Specialized Services</h2>
+                    <p class="page-focus">Focus: High-margin services that
+                        require specialized computerized equipment.</p>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Computerized Diagnostics
+                            (OBDII)</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service16"
+                                name="services"
+                                value="Reading and clearing Check Engine and Airbag lights">
+                            <label for="service16">Reading and clearing Check
+                                Engine and Airbag lights</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service17"
+                                name="services"
+                                value="Live data stream analysis for fuel efficiency and sensor health">
+                            <label for="service17">Live data stream analysis for
+                                fuel efficiency and sensor health</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Air Conditioning (AC)
+                            Service</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service18"
+                                name="services"
+                                value="System vacuum and AC gas recharging (R134a)">
+                            <label for="service18">System vacuum and AC gas
+                                recharging (R134a)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service19"
+                                name="services"
+                                value="AC compressor repair and leak detection using UV dye">
+                            <label for="service19">AC compressor repair and leak
+                                detection using UV dye</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Wheel & Tyre Professional
+                            Services</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service20"
+                                name="services"
+                                value="3D laser wheel alignment suitable for Zambian road conditions">
+                            <label for="service20">3D laser wheel alignment
+                                suitable for Zambian road conditions</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service21"
+                                name="services"
+                                value="High-speed wheel balancing and tyre rotation">
+                            <label for="service21">High-speed wheel balancing
+                                and tyre rotation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service22"
+                                name="services"
+                                value="Puncture repairs and new tyre fitment">
+                            <label for="service22">Puncture repairs and new tyre
+                                fitment</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Fuel System & Injector
+                            Cleaning</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service23"
+                                name="services"
+                                value="Ultrasonic injector cleaning">
+                            <label for="service23">Ultrasonic injector
+                                cleaning</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service24"
+                                name="services"
+                                value="Fuel tank cleaning and pump replacement">
+                            <label for="service24">Fuel tank cleaning and pump
+                                replacement</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Hybrid & EV
+                            Maintenance</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service25"
+                                name="services"
+                                value="Hybrid battery health checks (Prius, Honda Fit, etc.)">
+                            <label for="service25">Hybrid battery health checks
+                                (Prius, Honda Fit, etc.)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service26"
+                                name="services"
+                                value="Inverter cooling system servicing">
+                            <label for="service26">Inverter cooling system
+                                servicing</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ RTSA Fitness
+                            Pre-Inspection</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service27"
+                                name="services"
+                                value="Full checklist service to ensure first-time inspection pass">
+                            <label for="service27">Full checklist service to
+                                ensure first-time inspection pass</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAGE 3: Value-Add Services & Digital Integration -->
+                <div class="page-section">
+                    <h2 class="page-title">Page 3: Value-Add Services & Digital
+                        Integration</h2>
+                    <p class="page-focus">Focus: Convenience services that
+                        improve customer retention and digital presence.</p>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Roadside Assistance &
+                            Recovery</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service28"
+                                name="services"
+                                value="24-hour towing services (Lusaka, Copperbelt, Regional)">
+                            <label for="service28">24-hour towing services
+                                (Lusaka, Copperbelt, Regional)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service29"
+                                name="services"
+                                value="Battery jump-starts and emergency fuel delivery">
+                            <label for="service29">Battery jump-starts and
+                                emergency fuel delivery</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Fleet Management
+                            Solutions</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service30"
+                                name="services"
+                                value="Contract-based maintenance for corporate fleets">
+                            <label for="service30">Contract-based maintenance
+                                for corporate fleets</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service31"
+                                name="services"
+                                value="Priority scheduling and bulk-billing options">
+                            <label for="service31">Priority scheduling and
+                                bulk-billing options</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Panel Beating & Spray
+                            Painting</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service32"
+                                name="services"
+                                value="Dent removal, chassis straightening, and oven-bake painting">
+                            <label for="service32">Dent removal, chassis
+                                straightening, and oven-bake painting</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service33"
+                                name="services"
+                                value="Insurance claim assistance and processing">
+                            <label for="service33">Insurance claim assistance
+                                and processing</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Genuine Parts Sourcing</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service34"
+                                name="services"
+                                value="OEM parts sourcing (Toyota, Nissan, Isuzu, etc.)">
+                            <label for="service34">OEM parts sourcing (Toyota,
+                                Nissan, Isuzu, etc.)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service35"
+                                name="services"
+                                value="Warranty-backed aftermarket parts">
+                            <label for="service35">Warranty-backed aftermarket
+                                parts</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">■ Mobile Mechanic
+                            Service</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service36"
+                                name="services"
+                                value="On-site servicing at home or office locations">
+                            <label for="service36">On-site servicing at home or
+                                office locations</label>
+                        </div>
+                    </div>
+
+                    <div class="service-category">
+                        <h3 class="category-title">Website Feature
+                            Checklist</h3>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service37"
+                                name="services"
+                                value="Online Booking Calendar – 24/7 service booking">
+                            <label for="service37">Online Booking Calendar –
+                                24/7 service booking</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service38"
+                                name="services"
+                                value="Service Quote Calculator – Estimates by vehicle make and model">
+                            <label for="service38">Service Quote Calculator –
+                                Estimates by vehicle make and model</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service39"
+                                name="services"
+                                value="WhatsApp Integration – Send photos of vehicle issues">
+                            <label for="service39">WhatsApp Integration – Send
+                                photos of vehicle issues</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="service40"
+                                name="services"
+                                value="Customer Portal – Digital service history and reminders">
+                            <label for="service40">Customer Portal – Digital
+                                service history and reminders</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="submit-section">
+                    <div class="selected-count" id="selectedCount">0 services
+                        selected</div>
+
+                    <button type="button" class="submit-btn" id="submitBtn">
+                        <span class="whatsapp-icon">📱</span>
+                        Send to WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        // Update selected count
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        function updateCount() {
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            selectedCount.textContent = `${checked} service${checked !== 1 ? 's' : ''} selected`;
+        }
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateCount);
+        });
+
+        // Handle button click
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const checkedServices = Array.from(document.querySelectorAll('input[name="services"]:checked'))
+                .map(cb => cb.value);
+            
+            if (checkedServices.length === 0) {
+                alert('Please select at least one service');
+                return;
+            }
+            
+            // Create WhatsApp message
+            let message = `*GARAGE SERVICE REQUEST*\n\n`;
+            message += `*Selected Services (${checkedServices.length}):*\n\n`;
+            
+            checkedServices.forEach((service, index) => {
+                message += `${index + 1}. ${service}\n`;
+            });
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = '260963617500';
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+    </body>
+</html>
